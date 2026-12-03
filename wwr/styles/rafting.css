@@ -1,4 +1,4 @@
-:root {
+/* :root {
     --primary-color: #055a05;
     --accent1-color: #264653;
     --heading-font: "Times New Roman", "Georgia", serif;
@@ -84,4 +84,274 @@ article {
 .hero article img {
     float: right;
     width: 125px;
+} */
+
+
+
+/* CSS VARIABLES */
+
+:root {
+    --primary-color: #055a05;
+    --accent1-color: #264653;
+    --accent2-color: #ffffff;
+
+    --heading-font: "Times New Roman", Georgia, serif;
+    --body-font: Arial, Helvetica, sans-serif;
+}
+
+/* GENERAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--accent1-color);
+    line-height: 1.5;
+}
+
+header,
+main,
+footer {
+    width: 840px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+h1,
+h2 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+}
+
+/* HEADER - CSS GRID */
+
+header {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--primary-color);
+}
+
+header > img {
+    width: 80px;
+    height: auto;
+}
+
+/* NAVIGATION - FLEXBOX */
+
+header nav ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+}
+
+header nav li {
+    flex: 1;
+    text-align: center;
+}
+
+header nav a {
+    display: block;
+    padding: 10px 8px;
+    color: var(--accent2-color);
+    text-decoration: none;
+    border: 1px solid var(--accent2-color);
+}
+
+header nav a:hover {
+    background-color: var(--accent1-color);
+}
+
+/* HERO SECTION */
+
+.hero {
+    position: relative;
+    margin-top: 8px;
+}
+
+.hero > img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.hero h1 {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    padding: 8px;
+    text-align: center;
+    color: var(--accent1-color);
+    background-color: transparent;
+}
+
+.hero article {
+    position: absolute;
+    top: 65px;
+    left: 4%;
+    width: 92%;
+    min-height: 110px;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.9);
+    overflow: auto;
+}
+
+.hero article img {
+    float: right;
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    margin-left: 12px;
+}
+
+/* HISTORY SECTION - CSS GRID */
+
+.history {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+    padding: 15px 25px;
+    margin: 10px 4px;
+    background-color: #f5f5f5;
+}
+
+.history h2 {
+    grid-column: 1 / 4;
+    text-align: center;
+}
+
+.history p {
+    font-size: 0.85rem;
+}
+
+.history img {
+    display: block;
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+/* ADVENTURES SECTION - CSS GRID */
+
+.adventures {
+    padding: 15px 25px;
+    margin: 10px 4px;
+    background-color: #f5f5f5;
+}
+
+.adventures h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.adventure-gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.adventure-gallery figure {
+    text-align: center;
+}
+
+.adventure-gallery img {
+    display: block;
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+}
+
+.adventure-gallery figcaption {
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+/* FOOTER - FLEXBOX */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    margin-top: 10px;
+    background-color: var(--primary-color);
+    color: var(--accent2-color);
+}
+
+footer p {
+    font-size: 0.85rem;
+}
+
+.socialmedia {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.socialmedia a img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 650px) {
+
+    header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 15px;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    header nav ul {
+        flex-wrap: wrap;
+    }
+
+    .hero > img {
+        height: 260px;
+    }
+
+    .hero article {
+        top: 70px;
+        min-height: 140px;
+    }
+
+    .history {
+        grid-template-columns: 1fr;
+    }
+
+    .history h2 {
+        grid-column: 1;
+    }
+
+    .history img {
+        max-width: 250px;
+        justify-self: center;
+    }
+
+    .adventure-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
 }
